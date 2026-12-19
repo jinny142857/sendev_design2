@@ -401,6 +401,10 @@ body.teacher .know li{font-size:19.5px}
 .say{margin-top:8px!important;padding:2px 0 2px 16px!important;border:0!important;border-left:3px solid var(--line2)!important;border-radius:0!important;background:none!important;gap:4px!important}
 .say .sayh{font-size:19px}
 .say p{color:var(--sub);font-size:16.5px}
+/* 12-19 따라 하기 줄의 ✕/○ 비교 칸(cmp) */
+.gcmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.gcmp>div{border-radius:16px;padding:16px 18px;border:2px solid;display:grid;gap:4px;align-content:start;font-size:16.5px;line-height:1.55}.gcmp span{font-weight:800;font-size:14.5px}.gcmp b{font-size:18px}
+.gcmp .gcx{border-color:#E5484D;background:#FFF1F1}.gcmp .gcx span{color:#C22A30}.gcmp .gco{border-color:#12A066;background:#EDFBF4}.gcmp .gco span{color:#08734A}
+@media(max-width:600px){.gcmp{grid-template-columns:1fr}}
 .tipc{position:relative;overflow:hidden;padding:14px 20px 15px 24px;border-radius:14px;background:var(--glass3);border:1px solid var(--line);display:grid;gap:3px;font-size:16.5px;line-height:1.6}
 .tipc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#F5B800}
 .tipc p{color:var(--sub)}
@@ -1614,11 +1618,11 @@ function helpHtml(s){
 }
 /* 따라 하기: 그림 한 장 = 한 덩어리(data-u). start는 앞에서 쓴 덩어리 수 */
 const plain = t => String(t).replace(/\*\*/g, '');
-const guideList = (list, start, pre = 'gd', from = 0, cont = false) => `<ol class="gd">${list.map((x, i) => `<li class="gds bu" data-u="${start + i + 1}" data-bl="${esc(plain(x.t))}"><span class="gdn">${(cont ? from : 0) + i + 1}</span><div class="gdb"><p class="gdt" data-mk="${pre}${from + i}">${inline(x.t)}</p>${x.img ? `<img class="gdi zm" src="${esc(x.img)}" data-z="${esc(x.img)}" alt="${esc(plain(x.t))}" loading="lazy">` : ''}</div></li>`).join('')}</ol>`;
+const guideList = (list, start, pre = 'gd', from = 0, cont = false) => `<ol class="gd">${list.map((x, i) => `<li class="gds bu" data-u="${start + i + 1}" data-bl="${esc(plain(x.t))}"><span class="gdn">${(cont ? from : 0) + i + 1}</span><div class="gdb"><p class="gdt" data-mk="${pre}${from + i}">${inline(x.t)}</p>${x.img ? `<img class="gdi zm" src="${esc(x.img)}" data-z="${esc(x.img)}" alt="${esc(plain(x.t))}" loading="lazy">` : ''}${x.cmp ? `<div class="gcmp">${x.cmp.map(c => `<div class="${c[0] === 'o' ? 'gco' : 'gcx'}"><span>${c[0] === 'o' ? '○ 이렇게' : '✕ 이러면 안 돼요'}</span><b>${inline(c[1])}</b><p>${inline(c[2])}</p></div>`).join('')}</div>` : ''}</div></li>`).join('')}</ol>`;
 function guideHtml(s){
   const head = `<div class="kick">${phHtml(s.ph)}<span class="stg">${sessName(s.session)}</span></div><h2>${esc(s.title)}</h2>`;
   const h0 = `${s.big ? `<p class="bigl" data-mk="big">${inline(s.big)}</p>` : ''}${s.lead ? `<p class="lead">${esc(s.lead)}</p>` : ''}
-    ${s.link ? `<p class="gdlink">${inline(s.link)}${s.linkTip ? `<small>${inline(s.linkTip)}</small>` : ''}</p>` : ''}${s.top ? `<img class="gdtop zm" src="${esc(s.top.img)}" data-z="${esc(s.top.img)}" alt="${esc(s.top.t)}">` : ''}`;
+    ${s.link ? `<p class="gdlink">${inline(s.link)}${s.linkTip ? `<small>${inline(s.linkTip)}</small>` : ''}</p>` : ''}${s.top ? `<img class="gdtop zm" src="${esc(s.top.img)}" data-z="${esc(s.top.img)}" alt="${esc(s.top.t)}">` : ''}${s.guideTip ? sayHtml(s.guideTip, 'tipc', 'gt') : ''}`;
   const L = s.guide || [], tail = helpInline(s) + refsHtml(s);
   // 따라 하기 줄에 pg: '쪽 이름'이 있으면 거기서 새 쪽(12-18 강사)
   const cut = L.map((x, i) => i === 0 || x.pg ? i : -1).filter(i => i >= 0);
