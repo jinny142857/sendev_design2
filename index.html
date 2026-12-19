@@ -212,7 +212,10 @@ body.teacher .wrap{max-width:1340px;grid-template-columns:minmax(0,1fr) 300px}
   .top{gap:8px}
 }
 
-@media(max-width:560px){.chip.pdfb i{display:none}}
+/* 12-19 레퍼런스 PDF 단추 추가: 좁으면 '모음 PDF'를 줄이고, 휴대폰에서는 레퍼런스 창 안의 내려받기로 */
+.chip.pdfb{flex:none;white-space:nowrap}.refdl{display:none}
+@media(max-width:860px){.chip.pdfb i{display:none}}@media(max-width:640px){body.issolo #cnt{display:none}}
+@media(max-width:560px){#refPdf{display:none}body.issolo .refdl{display:block;margin-top:8px;font-size:14px;font-weight:700;color:var(--pri)}}
 /* ── 장 ── */
 .stage{position:relative;background:var(--glass);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);border:1px solid var(--stroke);border-radius:30px;padding:clamp(24px,3.4vw,48px);box-shadow:var(--sh)}
 /* 장이 바뀌면 내용이 위에서부터 차례로 살짝 떠오름 */
@@ -1254,7 +1257,8 @@ body.noside.peek .side{display:grid;position:fixed;right:16px;top:76px;width:260
       <span class="tnav hide" id="tnav"><button id="tPrev">← 이전</button><button class="nx" id="tNext">다음 →</button></span>
       <button class="chip tmr hide" id="tmr" type="button"></button>
       <span class="chip live" id="live"></span>
-      <a class="chip pdfb hide" id="pdfBtn" href="files/프롬프트_모음.pdf" download title="모든 프롬프트를 PDF 한 파일로 내려받기">↓ <i>프롬프트 모음&nbsp;</i>PDF</a>
+      <a class="chip pdfb hide" id="pdfBtn" href="files/프롬프트_모음.pdf" download title="모든 프롬프트를 PDF 한 파일로 내려받기">↓ 프롬프트<i> 모음 PDF</i></a>
+      <a class="chip pdfb hide" id="refPdf" href="files/레퍼런스_모음.pdf" download title="레퍼런스 모음을 PDF 한 파일로 내려받기">↓ 레퍼런스<i> 모음 PDF</i></a>
       <span class="chip code hide" id="codeChip"></span>
     </header>
     <div class="tban hide" id="tban" aria-live="polite">
@@ -1312,7 +1316,7 @@ body.noside.peek .side{display:grid;position:fixed;right:16px;top:76px;width:260
   </div>
   <div class="vbody"><iframe id="vFrame" title="작품" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-downloads allow-popups"></iframe></div>
 </div>
-<div class="refw" id="refW" hidden><div class="refsc" id="refSc"></div><aside class="refp" id="refP" role="dialog" aria-label="레퍼런스 모음"><div class="refph"><div><b>레퍼런스 모음</b><span>무엇을 찾기 좋은지 함께 봅니다. 마음에 드는 화면은 캡처해 AI에게 첨부</span></div><button class="refx" id="refX" aria-label="닫기">✕</button></div><div class="reft" id="refT" role="tablist" aria-label="레퍼런스 종류"></div><div id="refL"></div></aside></div>
+<div class="refw" id="refW" hidden><div class="refsc" id="refSc"></div><aside class="refp" id="refP" role="dialog" aria-label="레퍼런스 모음"><div class="refph"><div><b>레퍼런스 모음</b><span>무엇을 찾기 좋은지 함께 봅니다. 마음에 드는 화면은 캡처해 AI에게 첨부</span><a class="refdl" href="files/레퍼런스_모음.pdf" download>↓ PDF로 내려받기</a></div><button class="refx" id="refX" aria-label="닫기">✕</button></div><div class="reft" id="refT" role="tablist" aria-label="레퍼런스 종류"></div><div id="refL"></div></aside></div>
 <div class="zoom" id="zoom" hidden role="dialog" aria-label="그림 크게 보기"><img id="zImg" alt=""><span>아무 곳이나 누르면 닫힙니다</span></div>
 <div class="toast" id="toast"></div>
 <section class="memo" id="memo" hidden aria-label="메모창"><div class="memoh" id="memoH"><b>⠿ 메모 · 여기를 잡고 옮기기</b><button id="memoS" aria-label="글자 작게">가−</button><button id="memoL" aria-label="글자 크게">가＋</button><button id="memoC">지우기</button><button id="memoX" aria-label="메모창 닫기">✕</button></div><textarea id="memoT" placeholder="여기에 적으세요" spellcheck="false" aria-label="메모 내용"></textarea></section>
@@ -2325,7 +2329,7 @@ function enter(){
   $('#app').classList.remove('hide'); leaveJoin();
   $('#tocTitle').textContent = COURSE.title; $('#tocSub').textContent = COURSE.sub;
   if (st.code){ $('#codeChip').textContent = st.code; $('#codeChip').classList.remove('hide'); }
-  $('#pdfBtn').classList.toggle('hide', !st.solo);   // 전체 자료 보기에서만(12-17 강사)
+  $('#pdfBtn').classList.toggle('hide', !st.solo); $('#refPdf').classList.toggle('hide', !st.solo); document.body.classList.toggle('issolo', !!st.solo);   // 전체 자료 보기에서만(12-17 강사)
   $('#live').textContent = IS_T ? '강사 화면' : st.solo ? '혼자 보기' : '강사 화면과 연결됨';
   if (IS_T){ document.body.classList.add('teacher'); $('#side').classList.remove('hide'); $('#ttools').classList.remove('hide'); if (memo.on) memoShow(true); }   // 이전·다음은 아래 줄(12-15)
   let keep = false; try { keep = localStorage.getItem('cs-toc') === '1'; } catch(e){}
