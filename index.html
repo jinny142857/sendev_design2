@@ -401,6 +401,22 @@ body.teacher .know li{font-size:19.5px}
 .say{margin-top:8px!important;padding:2px 0 2px 16px!important;border:0!important;border-left:3px solid var(--line2)!important;border-radius:0!important;background:none!important;gap:4px!important}
 .say .sayh{font-size:19px}
 .say p{color:var(--sub);font-size:16.5px}
+/* 12-20 설치 방법 창(INSTALL) */
+.refhow{display:flex;gap:10px;align-items:stretch;grid-column:1/-1}.refhow .ref{flex:1;min-width:0}
+.igbtn{flex:none;border:0;border-radius:16px;padding:0 24px;min-height:52px;background:var(--pri);color:#fff;font:800 16px/1.2 var(--font);cursor:pointer}.igbtn:hover{filter:brightness(1.08)}
+.igw{position:fixed;inset:0;z-index:58;display:grid;place-items:center;padding:18px;background:rgba(20,18,50,.5);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}.igw[hidden]{display:none}
+.igp{width:min(820px,100%);max-height:100%;overflow-y:auto;background:#fff;color:#171A2B;border-radius:24px;padding:0 28px 28px;box-shadow:0 30px 80px -20px rgba(20,18,60,.5);outline:0;word-break:keep-all}
+.igh{position:sticky;top:0;z-index:1;background:#fff;display:flex;gap:12px;align-items:flex-start;padding:24px 0 12px}.igh h3{flex:1;font-family:var(--display);font-size:25px;font-weight:800;line-height:1.25}
+.igd{font-size:16.5px;line-height:1.6;color:#4C5168}.igt{display:flex;gap:8px;margin:14px 0 4px}.igt button{border:1.5px solid #D5D8E8;background:#fff;border-radius:999px;padding:9px 20px;font:700 16px/1.2 var(--font);color:#4C5168;cursor:pointer}.igt button.on{background:#171A2B;border-color:#171A2B;color:#fff}
+.igo{margin-top:12px;padding:12px 16px;border-radius:14px;background:#EDFBF4;border:1.5px solid #9ADBBE;color:#0B4F35;font-size:16.5px;line-height:1.5}
+.igs{font-family:var(--display);font-size:19px;font-weight:800;margin:22px 0 10px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}.igs small{font:700 13px/1 var(--font);padding:6px 10px;border-radius:999px;background:#ECECFF;color:#4143C8}
+.igl{list-style:none;display:grid;gap:14px;padding:0;margin:0}.igl>li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px}.ign{width:32px;height:32px;border-radius:50%;background:#EF8A35;color:#fff;font-weight:800;display:grid;place-items:center}
+.igl p{font-size:17.5px;line-height:1.5;padding-top:2px}.igl small{display:block;font-size:14.5px;line-height:1.5;color:#5F647A;margin-top:2px}
+.igc{display:flex;align-items:stretch;margin-top:8px;border-radius:14px;overflow:hidden;background:#171A2B}.igc code{flex:1;min-width:0;padding:14px 16px;color:#E8EBFF;font:15px/1.55 ui-monospace,Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;user-select:all}
+.igc button{flex:none;width:86px;border:0;background:#5B5CF0;color:#fff;font:800 16px/1.2 var(--font);cursor:pointer}.igc button.done{background:#12905C}.igc.off code{color:#8C92B8}
+.igf{display:block;margin-top:8px}.igf input{width:100%;font:17px/1.4 var(--font);padding:12px 14px;border-radius:12px;border:2px solid #B9BEE0;color:#171A2B;background:#fff}.igf input:focus{outline:0;border-color:#5B5CF0}
+.igq{display:grid;gap:8px}.igq details{border:1px solid #DDE0EE;border-radius:14px;padding:12px 16px}.igq summary{font-weight:700;font-size:16px;cursor:pointer}.igq p{font-size:15.5px;line-height:1.6;margin-top:6px}
+@media(max-width:560px){.refhow{flex-direction:column}.igw{padding:8px}.igp{padding:0 16px 20px;border-radius:18px}.igh h3{font-size:21px}.igl>li{grid-template-columns:26px minmax(0,1fr);gap:9px}.ign{width:26px;height:26px;font-size:14px}.igc{flex-direction:column}.igc button{width:100%;min-height:44px}}
 /* 12-19 따라 하기 줄의 ✕/○ 비교 칸(cmp) */
 .gcmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.gcmp>div{border-radius:16px;padding:16px 18px;border:2px solid;display:grid;gap:4px;align-content:start;font-size:16.5px;line-height:1.55}.gcmp span{font-weight:800;font-size:14.5px}.gcmp b{font-size:18px}
 .gcmp .gcx{border-color:#E5484D;background:#FFF1F1}.gcmp .gcx span{color:#C22A30}.gcmp .gco{border-color:#12A066;background:#EDFBF4}.gcmp .gco span{color:#08734A}
@@ -1214,7 +1230,7 @@ body.noside.peek .side{display:grid;position:fixed;right:16px;top:76px;width:260
 .markbtn{width:100%;background:var(--soft);border:1px solid var(--line);border-radius:14px;font-weight:800;padding:11px;font-size:15px}
 .markbtn:hover{background:var(--hl-l);border-color:var(--hl)}
 
-.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);background:var(--solid);color:var(--on-solid);padding:12px 20px;border-radius:14px;font-size:15px;font-weight:700;z-index:40;opacity:0;transition:opacity .25s,transform .25s cubic-bezier(.2,.8,.2,1);pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 16px 40px -14px rgba(0,0,20,.5)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);background:var(--solid);color:var(--on-solid);padding:12px 20px;border-radius:14px;font-size:15px;font-weight:700;z-index:70;opacity:0;transition:opacity .25s,transform .25s cubic-bezier(.2,.8,.2,1);pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 16px 40px -14px rgba(0,0,20,.5)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 </style>
@@ -1322,6 +1338,7 @@ body.noside.peek .side{display:grid;position:fixed;right:16px;top:76px;width:260
 </div>
 <div class="refw" id="refW" hidden><div class="refsc" id="refSc"></div><aside class="refp" id="refP" role="dialog" aria-label="레퍼런스 모음"><div class="refph"><div><b>레퍼런스 모음</b><span>무엇을 찾기 좋은지 함께 봅니다. 마음에 드는 화면은 캡처해 AI에게 첨부</span><a class="refdl" href="files/레퍼런스_모음.pdf" download>↓ PDF로 내려받기</a></div><button class="refx" id="refX" aria-label="닫기">✕</button></div><div class="reft" id="refT" role="tablist" aria-label="레퍼런스 종류"></div><div id="refL"></div></aside></div>
 <div class="zoom" id="zoom" hidden role="dialog" aria-label="그림 크게 보기"><img id="zImg" alt=""><span>아무 곳이나 누르면 닫힙니다</span></div>
+<div class="igw" id="igW" hidden><div class="igp" id="igP" role="dialog" aria-modal="true" aria-label="설치 방법" tabindex="-1"></div></div>
 <div class="toast" id="toast"></div>
 <section class="memo" id="memo" hidden aria-label="메모창"><div class="memoh" id="memoH"><b>⠿ 메모 · 여기를 잡고 옮기기</b><button id="memoS" aria-label="글자 작게">가−</button><button id="memoL" aria-label="글자 크게">가＋</button><button id="memoC">지우기</button><button id="memoX" aria-label="메모창 닫기">✕</button></div><textarea id="memoT" placeholder="여기에 적으세요" spellcheck="false" aria-label="메모 내용"></textarea></section>
 <div class="tdlg" id="dlg" hidden role="dialog" aria-modal="true"><form class="dbox" id="dbox"></form></div>
@@ -1605,7 +1622,8 @@ const knowHtml = s => { const k = [].concat(s.know || []).filter(Boolean);
   return k.length ? `<aside class="know"><span class="kstar" aria-hidden="true">★</span><span class="klab">${esc(s.knowT || '핵심 노하우')}</span><ul>${k.map((t, i) => `<li data-mk="kn${i}">${inline(t)}</li>`).join('')}</ul></aside>` : ''; };
 const refsHtml = s => (s.refs && s.refs.length) ? `<div class="refs${s.refsUp ? ' r2' : ''}"><p class="refs-h">참고 사이트</p><div class="refl">${s.refs.map(r => {
     let host = ''; try { host = new URL(r.u).hostname.replace(/^www\./, ''); } catch(e){}
-    return `<a class="ref" href="${esc(r.u)}" target="_blank" rel="noopener"><span class="rgo" aria-hidden="true">↗</span><span><b>${esc(r.t)}</b><small>${esc(r.d || host)}</small></span></a>`; }).join('')}</div></div>` : '';
+    const a = `<a class="ref" href="${esc(r.u)}" target="_blank" rel="noopener"><span class="rgo" aria-hidden="true">↗</span><span><b>${esc(r.t)}</b><small>${esc(r.d || host)}</small></span></a>`;
+    return r.how && typeof INSTALL !== 'undefined' && INSTALL[r.how] ? `<div class="refhow">${a}<button type="button" class="igbtn" data-ig="${esc(r.how)}">설치 방법</button></div>` : a; }).join('')}</div></div>` : '';
 /* 막힐 때(HELP): 칸 하나 = 증상 + 해결 + AI에게 보낼 말(복사). shots/h-<k>.png 가 있으면 그림도 */
 const HELPS = typeof HELP !== 'undefined' ? HELP : [];
 const hpCard = x => `<div class="hp" data-mk="h-${esc(x.k)}"><b class="hpq">${esc(x.q)}</b><ul>${[].concat(x.a || []).map(t => `<li>${inline(t)}</li>`).join('')}</ul>${x.say ? `<div class="hpsay"><span>${esc(x.say)}</span><button class="hpc" data-say="${esc(x.say)}">복사</button></div>` : ''}<img class="hpimg zm" src="shots/h-${esc(x.k)}.png" data-z="shots/h-${esc(x.k)}.png" alt="${esc(x.q)}" loading="lazy" onerror="this.remove()"></div>`;
@@ -2427,6 +2445,30 @@ function refOn(on){ $('#refW').hidden = !on; $('#refBtn').setAttribute('aria-exp
 $('#refT').onclick = e => { const b = e.target.closest('[data-k]'); if (b){ refTab = b.dataset.k; refDraw(); } };
 $('#refBtn').onclick = () => refOn($('#refW').hidden); $('#refX').onclick = () => refOn(false); $('#refSc').onclick = () => refOn(false);
 $('#vSpot').onclick = () => { if (!viewing) return; viewing.together ? setSpot(null) : setSpot(viewing.u); };
+/* 설치 방법 창(12-20 강사): 내 화면에만 뜸. 윈도우가 기본, 파일 이름을 적으면 바꾸는 명령어를 만들어 줌 */
+let igK = '', igOs = 0, igFile = '', igFrom = null;
+const igBase = () => { const n = igFile.trim().replace(/^["']+|["']+$/g, '').split(/[\\/]/).pop(); return !n ? '' : /\.[a-z0-9]{2,5}$/i.test(n) ? n : n + '.pdf'; };
+const igCmd = win => { const n = igBase() || '파일이름.pdf', sq = x => "'" + x.replace(/'/g, win ? "''" : "'\\''") + "'"; return `cd ~/Downloads; markitdown ${sq(n)} -o ${sq(n.replace(/\.[^.]+$/, '') + '.md')}`; };
+const igBox = (c, off) => `<div class="igc${off ? ' off' : ''}"><code>${esc(c)}</code><button type="button" data-igc>복사</button></div>`;
+function igDraw(){
+  const I = INSTALL[igK], O = I.os[igOs], li = (x, i) => `<li><span class="ign">${i + 1}</span><div><p>${inline(x.t.replace('{app}', O.app))}</p>${x.s ? `<small>${inline(x.s)}</small>` : ''}${x.c ? igBox(x.c) : ''}${x.f ? `<label class="igf"><input id="igF" value="${esc(igFile)}" placeholder="파일 이름 (예: 학교 규정.pdf)" aria-label="파일 이름" autocomplete="off" spellcheck="false"></label><small>.pdf .docx .pptx .xlsx까지 적습니다. 안 적으면 .pdf로 봅니다</small><div id="igOut">${igBox(igCmd(O.k === 'win'), !igBase())}</div>` : ''}</div></li>`;
+  $('#igP').innerHTML = `<div class="igh"><h3>${esc(I.t)}</h3><button type="button" class="refx" id="igX" aria-label="닫기">✕</button></div><p class="igd">${inline(I.d)}</p>
+    <div class="igt" role="tablist">${I.os.map((o, i) => `<button type="button" role="tab" data-igo="${i}" aria-selected="${i === igOs}" class="${i === igOs ? 'on' : ''}">${esc(o.n)}</button>`).join('')}</div>
+    ${I.only ? `<p class="igo">${inline(I.only.replace('{app}', O.app))}</p>` : ''}
+    <h4 class="igs">설치하기 <small>처음 한 번만</small></h4><ol class="igl">${O.once.map(li).join('')}</ol>
+    <h4 class="igs">파일 바꾸기 <small>바꿀 때마다</small></h4><ol class="igl">${I.conv.map(li).join('')}</ol>
+    <h4 class="igs">잘 안 될 때</h4><div class="igq">${I.help.map(x => `<details><summary>${esc(x.q)}</summary><p>${inline(x.a)}</p>${x.c ? igBox(x.c) : ''}</details>`).join('')}</div>`;
+}
+function igOn(k, from){ igK = k; igOs = 0; igFrom = from; igDraw(); $('#igW').hidden = false; $('#igP').scrollTop = 0; $('#igP').focus(); }
+function igOff(){ $('#igW').hidden = true; if (igFrom && igFrom.isConnected) igFrom.focus(); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-ig]'); if (b){ e.preventDefault(); igOn(b.dataset.ig, b); } });
+$('#igW').onclick = e => { const b = e.target.closest('button');
+  if (e.target.id === 'igW' || (b && b.id === 'igX')) return igOff(); if (!b) return;
+  if (b.dataset.igo != null){ igOs = +b.dataset.igo; igDraw(); return; }
+  if (b.dataset.igc != null){ const ai = b.closest('details') && !/^uv /.test(b.previousElementSibling.textContent);
+    if (b.closest('.off')){ toast('파일 이름을 먼저 적어 주세요'); $('#igF').focus(); return; }
+    copy(b.previousElementSibling.textContent, b, ai ? '복사했어요. AI 대화창에 붙여 넣으세요' : `복사했어요. ${INSTALL[igK].os[igOs].app} 창에 붙여 넣고 Enter`); } };
+$('#igW').oninput = e => { if (e.target.id === 'igF'){ igFile = e.target.value; $('#igOut').innerHTML = igBox(igCmd(INSTALL[igK].os[igOs].k === 'win'), !igBase()); } };
 $('#scrim').onclick = () => setToc(false);
 $('#fbox').onsubmit = e => { e.preventDefault(); closeFill($('#fV').value.trim()); };
 $('#fX').onclick = () => closeFill();
@@ -2440,6 +2482,7 @@ $('#tmr').onclick = () => { if (IS_T && confirm('이 단계 시간을 처음부�
 $('#pnTog').onclick = () => setNote($('#pnote').classList.contains('shut'), true);
 { let o = '1'; try { o = localStorage.getItem('cs-note') || '1'; } catch(e){} setNote(o !== '0'); }
 addEventListener('keydown', e => {
+  if (!$('#igW').hidden){ if (e.key === 'Escape') igOff(); return; }
   if (!$('#dlg').hidden){ if (e.key === 'Escape') dlgOff(); return; }
   if (viewing){ if (e.key === 'Escape') closeViewer(); return; }
   if (!$('#zoom').hidden){ if (e.key === 'Escape') zoomOff(); return; }
